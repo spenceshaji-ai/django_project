@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Edit</title>
+</head>
+<body>
+    {% if messages %}
+    <script>
+        {% for message in messages %}
+        alert("{{ message|escapejs }}");
+        {% endfor %}
+    </script>
+    {% endif %}
+
+    <h2>Edit Student</h2>
+    <form method="POST">
+        {% csrf_token %}
+        Student Code:
+        <input type="text" name="studentcode" value="{{ student.studentcode }}" required><br>
+
+        Course:
+        <select name="course" required>
+            {% for c in courses %}
+                <option value="{{ c.id }}" {% if student.course.id == c.id %}selected{% endif %}>
+                    {{ c.coursename }}
+                </option>
+            {% endfor %}
+        </select><br>
+
+        Batch:
+        <select name="batch" required>
+            {% for b in batches %}
+                <option value="{{ b.id }}" {% if student.batch.id == b.id %}selected{% endif %}>
+                    {{ b.batchname }}
+                </option>
+            {% endfor %}
+        </select><br>
+
+        Gender:<br>
+        <input type="radio" name="gender" value="Male" id="male" {% if student.gender == 'Male' %}checked{% endif %}>
+        <label for="male">Male</label><br>
+        <input type="radio" name="gender" value="Female" id="female" {% if student.gender == 'Female' %}checked{% endif %}>
+        <label for="female">Female</label><br>
+
+        Contact:
+        <input type="text" name="contact" value="{{ student.contact }}" required><br>
+
+        Email:
+        <input type="email" name="email" value="{{ student.email }}" required><br>
+
+        Username:
+        <input type="text" name="username" value="{{ student.username }}" required><br>
+
+        Password:
+        <input type="text" name="password" value="{{ student.password }}" required><br>
+
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>

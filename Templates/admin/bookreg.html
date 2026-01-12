@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+    <html>
+
+    <head>
+        <title>Add Book</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'homepage' %}">College Admin</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+        </li>
+
+        <!-- Department -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'depreg' %}">Department</a>
+        </li>
+
+        <!-- Course -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'coursereg' %}">Course</a>
+        </li>
+
+        <!-- Batch -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'batchreg' %}">Batch</a>
+        </li>
+
+        <!-- Book -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">
+            Book
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'bookreg' %}">Add Book</a></li>
+            <li><a class="dropdown-item" href="{% url 'view_book' %}">View Books</a></li>
+          </ul>
+        </li>
+
+        <!-- Student -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Student
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'studreg' %}">Register Student</a></li>
+            <li><a class="dropdown-item" href="{% url 'studentview' %}">View Students</a></li>
+          </ul>
+        </li>
+
+        <!-- Faculty -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Faculty
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'faculty_list' %}">Faculty List</a></li>
+            <li><a class="dropdown-item" href="{% url 'faculty_by_department' %}">Faculty by Department</a></li>
+            <li><a class="dropdown-item" href="{% url 'department_faculty_count' %}">Department Count</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+        <div class="container">
+            <h2>Add Book</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">ISBN</label>
+                    <input type="text" name="isbn" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text" name="author" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Edition</label>
+                    <input type="text" name="edition" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Subject</label>
+                    <select name="subject" id="subject" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        {% for s in subjectdata %}
+                        <option value="{{ s.id }}">{{ s.subjectname }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+     
+                <button type="submit" class="btn btn-primary">Save Book</button>
+            </form>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+
+    </html>

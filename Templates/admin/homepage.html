@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: #2c3e50;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropbtn {
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #34495e;
+            min-width: 180px;
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2c3e50;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-left">
+        <!-- COURSE DROPDOWN -->
+        <div class="dropdown">
+            <a class="dropbtn">Course ▾</a>
+            <div class="dropdown-content">
+                <a href="{% url 'coursereg' %}">Course</a>
+                <a href="{% url 'course_student_count' %}">Course Count</a>
+            </div>
+        </div>
+
+        <a href="{% url 'batchreg' %}">Batch</a>
+        <a href="{% url 'depreg' %}">Department</a>
+        <a href="{% url 'subreg' %}">Subject</a>
+        <a href="{% url 'bookreg' %}">Book</a>
+        <a href="{% url 'studreg' %}">Student</a>
+
+        <!-- FACULTY DROPDOWN -->
+        <div class="dropdown">
+            <a class="dropbtn">Faculty ▾</a>
+            <div class="dropdown-content">
+                <a href="{% url 'faculty_list' %}">Faculty List</a>
+                <a href="{% url 'faculty_by_department' %}">Faculty by Dept</a>
+                <a href="{% url 'department_faculty_count' %}">Dept Count</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout on the right side -->
+    <div class="nav-right">
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+    {% block content %}
+    <h2>Welcome</h2>
+    <p>Select an option from the menu.</p>
+    {% endblock %}
+</div>
+
+</body>
+</html>

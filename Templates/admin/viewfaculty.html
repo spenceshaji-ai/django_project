@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Faculty</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'homepage' %}">College Admin</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'depreg' %}">Department</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'coursereg' %}">Course</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'batchreg' %}">Batch</a>
+                </li>
+
+                <!-- Book -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        Book
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'bookreg' %}">Add Book</a></li>
+                        <li><a class="dropdown-item" href="{% url 'view_book' %}">View Books</a></li>
+                    </ul>
+                </li>
+
+                <!-- Student -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        Student
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'studreg' %}">Register Student</a></li>
+                        <li><a class="dropdown-item" href="{% url 'studentview' %}">View Students</a></li>
+                    </ul>
+                </li>
+
+                <!-- Faculty -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">
+                        Faculty
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'faculty_list' %}">Faculty List</a></li>
+                        <li><a class="dropdown-item" href="{% url 'faculty_by_department' %}">Faculty by Department</a></li>
+                        <li><a class="dropdown-item" href="{% url 'department_faculty_count' %}">Department Count</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- ================= END NAVBAR ================= -->
+
+<div class="container mt-4">
+    <h2 class="mb-3">Faculty List</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>DOB</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Qualification</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in facultydata %}
+            <tr>
+                <td>{{ f.facultyname }}</td>
+                <td>{{ f.gender }}</td>
+                <td>{{ f.dateofbirth }}</td>
+                <td>{{ f.emailid }}</td>
+                <td>{{ f.department.departmentname }}</td>
+                <td>{{ f.qualification }}</td>
+                <td>
+                    <a href="{% url 'edit_faculty' f.id %}" class="btn btn-sm btn-warning">Edit</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_faculty' f.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure you want to delete?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'faculty_list' %}" class="btn btn-primary">Add New Faculty</a>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

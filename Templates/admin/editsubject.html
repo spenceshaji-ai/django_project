@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Subject</title>
+</head>
+<body>
+    <form method="post">
+    {% csrf_token %}
+
+    <label>Subject Name</label>
+    <input type="text" name="subjectname" value="{{ subject.subjectname }}">
+
+    <br><br>
+
+    <label>Description</label>
+    <input type="text" name="subjectdescription" value="{{ subject.subjectdescription }}">
+
+    <br><br>
+
+    <label>Subject Code</label>
+    <input type="text" name="subjectcode" value="{{ subject.subjectcode }}">
+
+    <br><br>
+
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>

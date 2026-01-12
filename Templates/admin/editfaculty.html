@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Faculty</title>
+</head>
+<body>
+    <h2>Edit Faculty</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Faculty Name</label><br>
+    <input type="text" name="facultyname"
+           value="{{ faculty.facultyname }}" required><br><br>
+
+    <label>Gender</label><br>
+    <select name="gender" required>
+        <option value="Male"
+            {% if faculty.gender == "Male" %}selected{% endif %}>
+            Male
+        </option>
+        <option value="Female"
+            {% if faculty.gender == "Female" %}selected{% endif %}>
+            Female
+        </option>
+    </select><br><br>
+
+    <label>Date of Birth</label><br>
+    <input type="date" name="dateofbirth"
+           value="{{ faculty.dateofbirth|date:'Y-m-d' }}" required><br><br>
+
+    <label>Username</label><br>
+    <input type="text" name="username"
+           value="{{ faculty.username }}" required><br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="emailid"
+           value="{{ faculty.emailid }}" required><br><br>
+
+    <label>Department</label><br>
+    <select name="department" required>
+        {% for dept in departmentdata %}
+            <option value="{{ dept.id }}"
+                {% if dept.id == faculty.department.id %}selected{% endif %}>
+                {{ dept.departmentname }}
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Qualification</label><br>
+    <input type="text" name="qualification"
+           value="{{ faculty.qualification }}" required><br><br>
+
+    <button type="submit">Update Faculty</button>
+    <a href="{% url 'faculty_list' %}">Cancel</a>
+</form>
+</body>
+</html>

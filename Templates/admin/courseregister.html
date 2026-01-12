@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Register</title>
+         <!-- Bootstrap CSS -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+     <!-- Bootstrap JavaScript (with Popper) -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+<body>
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'homepage' %}">College Admin</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+        </li>
+
+        <!-- Department -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'depreg' %}">Department</a>
+        </li>
+
+        <!-- Course -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">
+            Course
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'coursereg' %}">Add Course</a></li>
+          </ul>
+        </li>
+
+        <!-- Batch -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'batchreg' %}">Batch</a>
+        </li>
+
+         <!-- ✅ Book -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'bookreg' %}">Book</a>
+        </li>
+
+
+        <!-- Student -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Student
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'studreg' %}">Register Student</a></li>
+            <li><a class="dropdown-item" href="{% url 'studentview' %}">View Students</a></li>
+          </ul>
+        </li>
+
+        <!-- ✅ FACULTY DROPDOWN -->
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+      Faculty
+    </a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{% url 'faculty_list' %}">Faculty List</a></li>
+      <li><a class="dropdown-item" href="{% url 'faculty_by_department' %}">Faculty by Department</a></li>
+      <li><a class="dropdown-item" href="{% url 'department_faculty_count' %}">Department Count</a></li>
+    </ul>
+  </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+        <div class="container mt-5">
+        <h2 class="mb-4">Course Registration Form</h2>
+
+        <form action="{% url 'coursereg' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="courseName" class="form-label">Course Name</label>
+                <input type="text" class="form-control" name="courseName" placeholder="Enter course name" required>
+            </div>
+            <div class="mb-3">
+                <label for="shortName" class="form-label">Course Short Name</label>
+                <input type="text" class="form-control" name="shortName" placeholder="Enter short name" required>
+            </div>
+            <div class="mb-3">
+                <label for="courseType" class="form-label">Course Type</label>
+                <select class="form-select" id="courseType" name="courseType" required>
+                    <option value="">-- Select Course Type --</option>
+                    <option>UG</option>
+                    <option>PG</option>
+                    <option>Engineering</option>
+                    <option>Diploma</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+
+</body>
+</html>

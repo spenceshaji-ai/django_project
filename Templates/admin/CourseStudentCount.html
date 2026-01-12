@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Student Count</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        table {
+            width: 60%;
+            margin-top: 20px;
+        }
+        th, td {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'homepage' %}">College Admin</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'depreg' %}">Department</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'coursereg' %}">Course</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'batchreg' %}">Batch</a>
+                </li>
+
+                <!-- Subject -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'subreg' %}">Subject</a>
+                </li>
+
+                <!-- Book -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Book</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'bookreg' %}">Add Book</a></li>
+                        <li><a class="dropdown-item" href="{% url 'view_book' %}">View Books</a></li>
+                    </ul>
+                </li>
+
+                <!-- Student -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Student</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'studreg' %}">Register</a></li>
+                        <li><a class="dropdown-item" href="{% url 'studentview' %}">View</a></li>
+                        <li><a class="dropdown-item" href="{% url 'course_student_count' %}">Course Count</a></li>
+                    </ul>
+                </li>
+
+                <!-- Faculty -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Faculty</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'faculty_list' %}">Faculty List</a></li>
+                        <li><a class="dropdown-item" href="{% url 'faculty_by_department' %}">By Department</a></li>
+                        <li><a class="dropdown-item" href="{% url 'department_faculty_count' %}">Department Count</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- ================= END NAVBAR ================= -->
+
+<div class="container mt-4">
+    <h2>Course Student Count</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Course Name</th>
+                <th>No. of Students</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in course_data %}
+            <tr>
+                <td>{{ c.coursename }}</td>
+                <td>{{ c.student_count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2" class="text-center text-danger">No data available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
